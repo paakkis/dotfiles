@@ -1,0 +1,12 @@
+.DS_Store
+*.bak
+*.swp
+*.local
+.env
+.env.*
+.claude/
+**/sketchybar/helpers/**/bin/
+**/auth.json
+**/service.json
+**/credentials*
+*.pem

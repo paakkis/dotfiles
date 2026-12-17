@@ -1,5 +1,6 @@
 vim.opt.number = true
-vim.opt.relativenumber = true
+vim.opt.relativenumber = false
+vim.opt.termguicolors = true
 vim.opt.guicursor = ''
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
@@ -49,6 +50,7 @@ vim.opt.inccommand = 'split'
 
 -- Show which line your cursor is on
 vim.opt.cursorline = true
+vim.opt.cursorlineopt = 'number'
 
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.opt.scrolloff = 10

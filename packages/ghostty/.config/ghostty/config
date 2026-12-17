@@ -1,0 +1,25 @@
+font-family = Iosevka Fixed
+font-family = Symbols Nerd Font Mono
+
+font-size = 14
+window-title-font-family = Iosevka Fixed
+
+macos-titlebar-style = tabs
+macos-titlebar-proxy-icon = hidden
+macos-option-as-alt = true
+
+background-opacity = 0.80
+background-blur-radius = 40
+
+cursor-style = block
+
+# ghostty +list-themes
+# 0x96f, miasma, tokyonight_night, catppuccin-mocha
+theme = tokyonight_night
+
+# keymaps
+keybind = global:cmd+`=toggle_quick_terminal
+keybind = shift+ctrl+left_bracket=previous_tab
+keybind = shift+ctrl+right_bracket=next_tab
+keybind = shift+ctrl+,=move_tab:-1
+keybind = shift+ctrl+.=move_tab:+1

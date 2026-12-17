@@ -1,0 +1,2 @@
+# Add this before the first [section] in ~/.config/tiket/config.toml.
+theme = "Ember"

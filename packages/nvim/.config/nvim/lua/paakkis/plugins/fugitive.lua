@@ -1,7 +1,7 @@
 return {
   'tpope/vim-fugitive',
   config = function()
-    vim.keymap.set('n', '<leader>gs', vim.cmd.Git)
+    vim.keymap.set('n', '<leader>gs', vim.cmd.Git, { desc = 'Git status (Fugitive)' })
 
     local Paakkis_Fugitive = vim.api.nvim_create_augroup('Paakkis_Fugitive', {})
 
@@ -14,21 +14,22 @@ return {
           return
         end
 
-        local bufnr = vim.api.nvim_get_current_buf()
-        local opts = { buffer = bufnr, remap = false }
-        vim.keymap.set('n', '<leader>gp', function()
-          vim.cmd.Git 'push'
-        end, opts)
+        local function map(key, action, desc)
+          vim.keymap.set('n', '<leader>g' .. key, action, { buffer = true, desc = desc })
+        end
 
-        -- rebase always
-        vim.keymap.set('n', '<leader>gP', function()
-          vim.cmd.Git { 'pull', '--rebase' }
-        end, opts)
+        map('p', function()
+          vim.cmd.Git 'push'
+        end, 'Push')
+
+        map('P', '<cmd>Git pull --ff-only<CR>', 'Pull (fast-forward only)')
+        map('r', '<cmd>Git pull --rebase<CR>', 'Pull with rebase')
 
         -- NOTE: It allows me to easily set the branch i am pushing and any tracking
         -- needed if i did not set the branch up correctly
-        vim.keymap.set('n', '<leader>gt', ':Git push -u origin ', opts)
-        vim.keymap.set('n', '<leader>gc', ':Git add . | Git commit -m ', opts)
+        map('t', ':Git push -u origin ', 'Push and set upstream on origin')
+        map('c', ':Git add . | Git commit -m ', 'Stage all changes and commit with message')
+        vim.keymap.set('n', '<leader>g?', 'g?', { buffer = true, remap = true, desc = 'Show all Fugitive status shortcuts' })
       end,
     })
 

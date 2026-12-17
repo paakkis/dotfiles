@@ -1,0 +1,3 @@
+# Keep identity and credential helpers in ~/.gitconfig on each machine.
+[credential "https://dev.azure.com"]
+    useHttpPath = true

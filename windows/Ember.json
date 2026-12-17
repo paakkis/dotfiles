@@ -1,0 +1,23 @@
+{
+  "name": "Ember",
+  "black": "#303030",
+  "red": "#e06b66",
+  "green": "#91ed9c",
+  "yellow": "#c99860",
+  "blue": "#70afc1",
+  "purple": "#a87979",
+  "cyan": "#29d5b0",
+  "white": "#cdbb92",
+  "brightBlack": "#85827d",
+  "brightRed": "#ff8982",
+  "brightGreen": "#a6fcae",
+  "brightYellow": "#e5d178",
+  "brightBlue": "#90d6ea",
+  "brightPurple": "#d39b9b",
+  "brightCyan": "#78f5ca",
+  "brightWhite": "#e9e6de",
+  "foreground": "#cdbb92",
+  "background": "#252525",
+  "cursorColor": "#91ed9c",
+  "selectionBackground": "#57474a"
+}
