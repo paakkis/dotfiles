@@ -1,0 +1,238 @@
+general:
+  startup_commands:
+    - 'shell-exec zebar'
+    - 'shell-exec --hide-window powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .glzr\glazewm\startup.ps1'
+  shutdown_commands: ['shell-exec taskkill /IM zebar.exe /F']
+  config_reload_commands: []
+  focus_follows_cursor: false
+  toggle_workspace_on_refocus: false
+  cursor_jump: { enabled: true, trigger: monitor_focus }
+  hide_method: cloak
+  show_all_in_taskbar: false
+
+gaps:
+  scale_with_dpi: true
+  inner_gap: 15px
+  # 15px padding + 32px Zebar + 15px padding.
+  outer_gap: { top: 62px, right: 15px, bottom: 15px, left: 15px }
+
+window_effects:
+  focused_window:
+    border: { enabled: true, color: '#805f60' }
+    corner_style: { enabled: true, style: square }
+  other_windows:
+    border: { enabled: true, color: '#555555' }
+    corner_style: { enabled: true, style: square }
+
+window_behavior:
+  initial_state: tiling
+  state_defaults:
+    floating: { centered: true, shown_on_top: false }
+    fullscreen: { maximized: false, shown_on_top: false }
+
+workspaces:
+  - name: '1'
+    bind_to_monitor: 0
+    keep_alive: true
+  - name: '2'
+    bind_to_monitor: 0
+    keep_alive: true
+  - name: '3'
+    bind_to_monitor: 0
+    keep_alive: true
+  - name: '4'
+    bind_to_monitor: 1
+    keep_alive: true
+  - name: '5'
+  - name: '6'
+  - name: '7'
+  - name: '8'
+  - name: '9'
+  - name: '10'
+
+window_rules:
+  - commands: ['ignore']
+    match:
+      - window_process: { equals: zebar }
+      - window_title: { regex: '[Pp]icture.in.[Pp]icture' }
+        window_class: { regex: 'Chrome_WidgetWin_1|MozillaDialogClass' }
+      - window_process: { equals: PowerToys }
+        window_class: { regex: 'HwndWrapper\[PowerToys\.PowerAccent.*?\]' }
+      - window_title: { equals: 'Command Palette' }
+        window_class: { equals: WinUIDesktopWin32WindowClass }
+      - window_process: { equals: PowerToys }
+        window_title: { regex: '.*? - Peek' }
+      - window_process: { equals: Lively }
+        window_class: { regex: HwndWrapper }
+      - window_process: { equals: WINWORD }
+        window_class: { not_regex: OpusApp }
+      - window_process: { equals: POWERPNT }
+        window_class: { not_regex: PPTFrameClass }
+      - window_process: { regex: '(?i)^(SystemSettings|Taskmgr|msinfo32|mstsc|EXCEL|Postman|AzureVpn)$' }
+      - window_process: { equals: explorer }
+        window_class: { equals: CabinetWClass }
+  - commands: ['set-floating --shown-on-top']
+    match:
+      - window_process: { regex: '(?i)^(OUTLOOK|olk)$' }
+        window_title: { regex: '^[0-9]+ Reminders?$' }
+  - commands: ['set-transparency --opacity 85%']
+    match:
+      - window_process: { regex: '(?i)^(Code|idea64|ghostty)$' }
+  - commands: ['move --workspace 1']
+    match:
+      - window_process: { equals: zen }
+        window_class: { equals: MozillaWindowClass }
+  # Terminal draws its own tab row with showTabsInTitlebar enabled.
+  - commands: ['move --workspace 2']
+    match:
+      - window_process: { equals: WindowsTerminal }
+  - commands: ['move --workspace 3']
+    match:
+      - window_process: { regex: '(?i)^(Discord|ts3client_win64|TeamSpeak)$' }
+  - commands: ['move --workspace 4']
+    match:
+      - window_process: { regex: '(?i)^(steam|steamwebhelper|Spotify)$' }
+
+binding_modes: []
+keybindings:
+  - commands: ['shell-exec wt.exe']
+    bindings: ['lwin+enter']
+  - commands: ['shell-exec brave.exe']
+    bindings: ['alt+enter']
+  - commands: ['shell-exec zen.exe']
+    bindings: ['alt+shift+enter']
+
+  # GlazeWM uses directional move for both swap and warp.
+  - commands: ['focus --direction left']
+    bindings: ['alt+left']
+  - commands: ['focus --direction down']
+    bindings: ['alt+down']
+  - commands: ['focus --direction up']
+    bindings: ['alt+up']
+  - commands: ['focus --direction right']
+    bindings: ['alt+right']
+  - commands: ['move --direction left']
+    bindings: ['alt+shift+left', 'lwin+shift+left']
+  - commands: ['move --direction down']
+    bindings: ['alt+shift+down', 'lwin+shift+down']
+  - commands: ['move --direction up']
+    bindings: ['alt+shift+up', 'lwin+shift+up']
+  - commands: ['move --direction right']
+    bindings: ['alt+shift+right', 'lwin+shift+right']
+
+  - commands: ['focus --prev-workspace']
+    bindings: ['lwin+alt+z']
+  - commands: ['focus --next-workspace']
+    bindings: ['lwin+alt+c']
+  - commands: ['focus --recent-workspace']
+    bindings: ['lwin+alt+x']
+  - commands: ['move --prev-workspace', 'focus --prev-workspace']
+    bindings: ['lwin+shift+z']
+  - commands: ['move --next-workspace', 'focus --next-workspace']
+    bindings: ['lwin+shift+c']
+  - commands: ['move --recent-workspace', 'focus --recent-workspace']
+    bindings: ['lwin+shift+x']
+  # Windows reports AltGr as Ctrl + right Alt on international layouts.
+  - commands: ['focus --workspace 1']
+    bindings: ['lwin+alt+1', 'lwin+ctrl+ralt+1']
+  - commands: ['focus --workspace 2']
+    bindings: ['lwin+alt+2', 'lwin+ctrl+ralt+2']
+  - commands: ['focus --workspace 3']
+    bindings: ['lwin+alt+3', 'lwin+ctrl+ralt+3']
+  - commands: ['focus --workspace 4']
+    bindings: ['lwin+alt+4', 'lwin+ctrl+ralt+4']
+  - commands: ['focus --workspace 5']
+    bindings: ['lwin+alt+5', 'lwin+ctrl+ralt+5']
+  - commands: ['focus --workspace 6']
+    bindings: ['lwin+alt+6', 'lwin+ctrl+ralt+6']
+  - commands: ['focus --workspace 7']
+    bindings: ['lwin+alt+7', 'lwin+ctrl+ralt+7']
+  - commands: ['focus --workspace 8']
+    bindings: ['lwin+alt+8', 'lwin+ctrl+ralt+8']
+  - commands: ['focus --workspace 9']
+    bindings: ['lwin+alt+9', 'lwin+ctrl+ralt+9']
+  - commands: ['focus --workspace 10']
+    bindings: ['lwin+alt+0', 'lwin+ctrl+ralt+0']
+  - commands: ['move --workspace 1', 'focus --workspace 1']
+    bindings: ['lwin+shift+1']
+  - commands: ['move --workspace 2', 'focus --workspace 2']
+    bindings: ['lwin+shift+2']
+  - commands: ['move --workspace 3', 'focus --workspace 3']
+    bindings: ['lwin+shift+3']
+  - commands: ['move --workspace 4', 'focus --workspace 4']
+    bindings: ['lwin+shift+4']
+  - commands: ['move --workspace 5', 'focus --workspace 5']
+    bindings: ['lwin+shift+5']
+  - commands: ['move --workspace 6', 'focus --workspace 6']
+    bindings: ['lwin+shift+6']
+  - commands: ['move --workspace 7', 'focus --workspace 7']
+    bindings: ['lwin+shift+7']
+  - commands: ['move --workspace 8', 'focus --workspace 8']
+    bindings: ['lwin+shift+8']
+  - commands: ['move --workspace 9', 'focus --workspace 9']
+    bindings: ['lwin+shift+9']
+  - commands: ['move --workspace 10', 'focus --workspace 10']
+    bindings: ['lwin+shift+0']
+
+  # The helper resolves unused workspaces and monitor destinations at runtime.
+  - commands: ['shell-exec --hide-window powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .glzr\glazewm\workspace.ps1 new']
+    bindings: ['lwin+alt+n']
+  - commands: ['shell-exec --hide-window powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .glzr\glazewm\workspace.ps1 send']
+    bindings: ['lwin+shift+n']
+  - commands: ['shell-exec --hide-window powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .glzr\glazewm\workspace.ps1 1']
+    bindings: ['ctrl+lwin+1']
+  - commands: ['shell-exec --hide-window powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .glzr\glazewm\workspace.ps1 2']
+    bindings: ['ctrl+lwin+2']
+  - commands: ['shell-exec --hide-window powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .glzr\glazewm\workspace.ps1 3']
+    bindings: ['ctrl+lwin+3']
+  - commands: ['shell-exec --hide-window powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .glzr\glazewm\workspace.ps1 prev']
+    bindings: ['ctrl+lwin+z']
+  - commands: ['shell-exec --hide-window powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .glzr\glazewm\workspace.ps1 next']
+    bindings: ['ctrl+lwin+c']
+
+  # Resize by axis. Use Ctrl+Alt+Shift for shrink to preserve Win+Shift+S.
+  - commands: ['resize --width +20px']
+    bindings: ['alt+shift+a', 'alt+shift+d']
+  - commands: ['resize --height +20px']
+    bindings: ['alt+shift+w', 'alt+shift+s']
+  - commands: ['resize --width -20px']
+    bindings: ['ctrl+alt+shift+a', 'ctrl+alt+shift+d']
+  - commands: ['resize --height -20px']
+    bindings: ['ctrl+alt+shift+w', 'ctrl+alt+shift+s']
+  - commands: ['set-tiling-direction horizontal']
+    bindings: ['ctrl+alt+a', 'ctrl+alt+d']
+  - commands: ['set-tiling-direction vertical']
+    bindings: ['ctrl+alt+w', 'ctrl+alt+s']
+  - commands: ['toggle-tiling-direction']
+    bindings: ['alt+e']
+  - commands: ['toggle-fullscreen']
+    bindings: ['alt+f']
+  - commands: ['shell-exec --hide-window powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .glzr\glazewm\float.ps1 large']
+    bindings: ['alt+t']
+  - commands: ['shell-exec --hide-window powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .glzr\glazewm\float.ps1 half']
+    bindings: ['alt+shift+t']
+  - commands: ['shell-exec --hide-window powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .glzr\glazewm\float.ps1 pip']
+    bindings: ['alt+p']
+  - commands: ['shell-exec --hide-window powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .glzr\glazewm\float.ps1 left']
+    bindings: ['ctrl+shift+a']
+  - commands: ['shell-exec --hide-window powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .glzr\glazewm\float.ps1 down']
+    bindings: ['ctrl+shift+s']
+  - commands: ['shell-exec --hide-window powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .glzr\glazewm\float.ps1 up']
+    bindings: ['ctrl+shift+w']
+  - commands: ['shell-exec --hide-window powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .glzr\glazewm\float.ps1 right']
+    bindings: ['ctrl+shift+d']
+  - commands: ['set-tiling']
+    bindings: ['ctrl+alt+z']
+  - commands: ['set-floating']
+    bindings: ['ctrl+alt+x']
+
+  - commands: ['close']
+    bindings: ['ctrl+w']
+  - commands: ['wm-cycle-focus']
+    bindings: ['alt+space']
+  - commands: ['wm-toggle-pause']
+    bindings: ['alt+shift+p']
+  - commands: ['wm-reload-config']
+    bindings: ['alt+shift+r']
+  - commands: ['wm-exit']
+    bindings: ['alt+shift+e']

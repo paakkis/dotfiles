@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ember</title>
+<style>
+  :root {
+    --text: #e2e2e3;
+    --accent: #cba5f7;
+    --red: #f48ba8;
+    --blue: #89b5fa;
+    --line: #ffffff21;
+    font: bold 14px/1 "FantasqueSansM Nerd Font Mono", "Cascadia Mono", monospace;
+    color: var(--text);
+    user-select: none;
+  }
+  body {
+    margin: 0 15px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: 12px;
+  }
+  nav, time, aside, button, #spaces, #app, .metric {
+    display: flex;
+    align-items: center;
+  }
+  nav, time, aside {
+    box-sizing: border-box;
+    height: 32px;
+    padding: 0 13px;
+    gap: 12px;
+    border-radius: 9px;
+    background: #2c2e34f5;
+    box-shadow: inset 0 0 0 1px #ffffff0d;
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: 100%;
+  }
+  nav { justify-self: start; gap: 12px }
+  aside { justify-self: end; gap: 14px }
+  i {
+    font: normal 15px/1 "JetBrainsMono NF", "JetBrainsMono Nerd Font", "FantasqueSansM Nerd Font";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    color: var(--accent);
+    text-align: center;
+  }
+  button {
+    color: inherit;
+    font: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 5px;
+    height: 22px;
+    transition: background-color 120ms, color 120ms;
+  }
+  button:hover { background: #ffffff12 }
+  button:focus-visible { outline: 1px solid var(--accent) }
+  .logo { font-size: 17px }
+  #spaces { gap: 4px; overflow-x: auto; scrollbar-width: none }
+  #spaces button {
+    font-weight: normal;
+    padding: 0 7px;
+    gap: 5px;
+    color: #a3a6b1;
+  }
+  #spaces button::after {
+    content: "";
+    border-radius: 50%;
+    width: 5px;
+    height: 5px;
+    background: #cba5f773;
+  }
+  #spaces button[aria-current] {
+    background: #454759;
+    color: var(--text);
+    font-weight: bold;
+  }
+  #spaces button[aria-current]::after {
+    background: var(--accent);
+    box-shadow: 0 0 0 1px #454759, 0 0 0 2px var(--accent);
+  }
+  #app, #clock, #cpu {
+    border-left: 1px solid var(--line);
+    padding-left: 12px;
+  }
+  #app { min-width: 0; gap: 7px; flex-shrink: 3 }
+  #name { overflow: hidden; text-overflow: ellipsis }
+  #app i, #clock i { color: var(--blue) }
+  time { gap: 11px }
+  .metric { gap: 7px }
+  #network { font-size: 11px; line-height: 12px; text-align: right }
+  #network div { display: flex; justify-content: space-between; gap: 4px; min-width: 10ch }
+  #upload { color: var(--red) }
+  #download { color: var(--blue) }
+  #volume { margin: 0 -5px; padding: 0 5px; gap: 5px }
+  #volume.muted i, .high { color: var(--red) }
+  #cpu b { color: #91ed9c }
+  #memory b { color: #e5b875 }
+  .percent { min-width: 4ch; text-align: right }
+  #cpu, #memory { gap: 2px }
+  [hidden] { display: none !important }
+  @media (max-width: 1050px) { #network, #app i { display: none } }
+  @media (max-width: 850px) { #app, #calendar, #memory { display: none } #clock { border: 0; padding: 0 } }
+  @media (max-width: 600px) { #volume, .logo { display: none } #cpu { border: 0; padding: 0 } }
+</style>
+<nav aria-label="Workspaces">
+  <i class="logo" aria-hidden="true">&#xf17a;</i>
+  <div id="spaces"></div>
+  <div id="app" hidden><i aria-hidden="true"></i><span id="name"></span></div>
+</nav>
+<time>
+  <span class="metric" id="calendar"><i aria-hidden="true">&#xf073;</i><span></span></span>
+  <span class="metric" id="clock"><i aria-hidden="true">&#xf017;</i><span></span></span>
+</time>
+<aside aria-label="System status">
+  <div id="network" hidden>
+    <div id="upload">↑<span></span></div>
+    <div id="download">↓<span></span></div>
+  </div>
+  <button id="volume" hidden title="Click to mute or unmute · Scroll to adjust volume">
+    <i aria-hidden="true"></i><span class="percent"></span>
+  </button>
+  <span id="cpu" class="metric"><b>CPU</b><span class="percent"></span></span>
+  <span id="memory" class="metric"><b>RAM</b><span class="percent"></span></span>
+  <span id="battery" class="metric" hidden><i aria-hidden="true"></i><span></span></span>
+</aside>
+<script type="module">
+  import { createProviderGroup } from 'https://esm.sh/zebar@3.3.1';
+
+  const $ = selector => document.querySelector(selector);
+  const providers = createProviderGroup({
+    wm: { type: 'glazewm' },
+    network: { type: 'network', refreshInterval: 2000 },
+    audio: { type: 'audio' },
+    battery: { type: 'battery' },
+    cpu: { type: 'cpu', refreshInterval: 3000 },
+    memory: { type: 'memory', refreshInterval: 5000 }
+  });
+
+  const apps = {
+    windowsterminal: ['\uf120', 'Terminal'],
+    zen: ['\uf0ac', 'Zen'],
+    discord: ['\uf1ff', 'Discord'],
+    ts3client_win64: ['\uf025', 'TeamSpeak'],
+    steamwebhelper: ['\uf1b6', 'Steam'],
+    steam: ['\uf1b6', 'Steam'],
+    spotify: ['\uf1bc', 'Spotify'],
+    code: ['\ue70c', 'VS Code'],
+    brave: ['\uf0ac', 'Brave'],
+    firefox: ['\uf269', 'Firefox']
+  };
+  // Follow the focus order through nested splits on each monitor.
+  function frontApp(container) {
+    if (container.processName) return container.processName;
+    const id = container.childFocusOrder?.[0];
+    const child = container.children?.find(item => item.id === id);
+    return child ? frontApp(child) : '';
+  }
+  const spaces = $('#spaces');
+  let workspaceKey;
+  function renderWorkspace(wm) {
+    // Keep button focus and pointer events intact between provider updates.
+    const key = wm.currentWorkspaces.map(s => `${s.name}:${s.isDisplayed}`).join(',');
+    if (key !== workspaceKey) {
+      workspaceKey = key;
+      spaces.replaceChildren(...wm.currentWorkspaces.map(space => {
+        const button = document.createElement('button');
+        button.textContent = space.name;
+        button.setAttribute('aria-label', `Workspace ${space.name}`);
+        if (space.isDisplayed) button.setAttribute('aria-current', 'true');
+        button.onclick = () => wm.runCommand(`focus --workspace ${space.name}`);
+        return button;
+      }));
+      spaces.querySelector('[aria-current]')?.scrollIntoView({ inline: 'nearest' });
+    }
+    const process = frontApp(wm.displayedWorkspace);
+    const [icon, name] = wm.isPaused ? ['\uf04c', 'Paused'] :
+      apps[process.toLowerCase()] ?? ['\uf2d0', process];
+    $('#app').hidden = !name;
+    $('#app i').textContent = icon;
+    $('#name').textContent = name || '';
+  }
+
+  function clock() {
+    const now = new Date();
+    $('time').dateTime = now.toISOString();
+    $('#calendar span').textContent = now.toLocaleDateString('en-GB');
+    $('#clock span').textContent = now.toLocaleTimeString('en-GB');
+  }
+  clock();
+  setInterval(clock, 1000);
+
+  const volume = $('#volume');
+  volume.onclick = () => {
+    const audio = providers.outputMap.audio;
+    if (audio?.defaultPlaybackDevice) audio.setMute(!audio.defaultPlaybackDevice.isMuted);
+  };
+  volume.onwheel = event => {
+    const audio = providers.outputMap.audio;
+    if (!audio?.defaultPlaybackDevice) return;
+    const value = audio.defaultPlaybackDevice.volume - Math.sign(event.deltaY) * 2;
+    audio.setVolume(Math.max(0, Math.min(100, value)));
+  };
+  function rate(measure) {
+    const { siValue, siUnit } = measure;
+    return `${siValue.toFixed(siValue < 10 && siUnit !== 'B' ? 1 : 0)} ${siUnit}/s`;
+  }
+  function render() {
+    const { wm, audio, battery, cpu, memory, network } = providers.outputMap;
+    if (wm) renderWorkspace(wm);
+    const traffic = network?.traffic;
+    $('#network').hidden = !traffic;
+    if (traffic) {
+      $('#upload span').textContent = rate(traffic.transmitted);
+      $('#download span').textContent = rate(traffic.received);
+    }
+    const device = audio?.defaultPlaybackDevice;
+    volume.hidden = !device;
+    if (device) {
+      const muted = device.isMuted || !device.volume;
+      volume.classList.toggle('muted', muted);
+      volume.setAttribute('aria-pressed', String(device.isMuted));
+      volume.setAttribute('aria-label', device.isMuted ? 'Unmute' : 'Mute');
+      $('#volume i').textContent = muted ? '\uf026' : device.volume < 50 ? '\uf027' : '\uf028';
+      $('#volume span').textContent = device.isMuted ? 'Mute' : `${Math.round(device.volume)}%`;
+    }
+    for (const [id, metric] of [['cpu', cpu], ['memory', memory]]) {
+      const label = $(`#${id} span`);
+      label.textContent = metric ? `${Math.round(metric.usage)}%` : '--%';
+      label.classList.toggle('high', metric?.usage >= 90);
+    }
+    $('#battery').hidden = !battery;
+    if (battery) {
+      $('#battery i').textContent = battery.isCharging ? '\uf0e7' :
+        String.fromCodePoint(0xf244 - Math.round(battery.chargePercent / 25));
+      $('#battery span').textContent = `${Math.round(battery.chargePercent)}%`;
+    }
+  }
+  providers.onOutput(render);
+  render();
+</script>
+</html>

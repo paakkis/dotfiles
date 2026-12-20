@@ -1,0 +1,31 @@
+{
+  "$schema": "https://github.com/glzr-io/zebar/raw/v3.3.1/resources/zpack-schema.json",
+  "name": "ember",
+  "version": "1.0.0",
+  "description": "SketchyBar-style desktop bar for GlazeWM",
+  "tags": ["topbar"],
+  "previewImages": [],
+  "repositoryUrl": "",
+  "widgets": [{
+    "name": "bar",
+    "htmlPath": "./index.html",
+    "zOrder": "normal",
+    "shownInTaskbar": false,
+    "focused": false,
+    "resizable": false,
+    "transparent": true,
+    "includeFiles": ["*.html"],
+    "caching": { "defaultDuration": 604800, "rules": [] },
+    "privileges": { "shellCommands": [] },
+    "presets": [{
+      "name": "default",
+      "anchor": "top_left",
+      "offsetX": "0px",
+      "offsetY": "15px",
+      "width": "100%",
+      "height": "32px",
+      "monitorSelection": { "type": "all" },
+      "dockToEdge": { "enabled": false, "edge": null, "windowMargin": "0px" }
+    }]
+  }]
+}
